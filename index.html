@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2e7d32">
+  <title>AgroPerda Visão</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🌱 AgroPerda Visão</h1><p>Perda na colheita por foto e PMS · v1.2</p></header>
+  <main>
+    <section id="installBox">
+      <button id="install" type="button" class="blue wide">📲 Instalar no celular</button>
+      <p id="installHelp" class="hint" role="status" hidden></p>
+      <p id="offline" class="hint" role="status">Preparando o uso sem internet…</p>
+    </section>
+    <section>
+      <h2>1. Talhão e gabarito</h2>
+      <div class="grid">
+        <label>Cultura<select id="crop"></select></label>
+        <label>Gabarito (medida interna)<select id="frame"></select></label>
+        <label>PMS (g)<input id="pms" type="number" step="0.1" min="0.1" inputmode="decimal"><small>Valor típico: confirme com a sua variedade.</small></label>
+        <label>Produtividade (kg/ha)<input id="yield" type="number" step="10" min="0" value="1000" inputmode="decimal"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Foto e contagem</h2>
+      <p class="hint">Fotografe de cima, com o gabarito inteiro na foto e sem a sombra de quem fotografa.</p>
+      <div class="row">
+        <label class="btn primary">📷 Tirar foto<input id="camera" type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="btn">🖼️ Galeria<input id="gallery" type="file" accept="image/*" hidden></label>
+        <button id="example" type="button">Foto de exemplo</button>
+      </div>
+      <canvas id="view" hidden></canvas>
+      <ul id="warnings" role="status"></ul>
+      <div id="tools" hidden>
+        <div class="row">
+          <button id="mode" type="button">Ajustar cantos</button>
+          <button id="findFrame" type="button">Achar gabarito</button>
+        </div>
+        <label>Sensibilidade<input id="sens" type="range" min="0.5" max="1.5" step="0.1" value="1"></label>
+        <label class="check"><input id="calibrate" type="checkbox"> Procurar pela cor dos grãos que eu marquei (marque 3 ou mais)</label>
+        <label class="check"><input id="useModel" type="checkbox" checked> Usar a IA treinada (mungo e soja, gabarito 15 × 10)</label>
+        <div class="row">
+          <button id="detect" type="button" class="blue">✨ Detectar grãos</button>
+          <button id="clear" type="button">Limpar</button>
+        </div>
+        <p class="hint">Confira sempre: toque num grão para marcar, toque numa marca para remover.</p>
+      </div>
+      <label>Grãos na foto<input id="count" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+    </section>
+
+    <section>
+      <h2>3. Resultado desta amostra</h2>
+      <div class="stats">
+        <div>Perda (kg/ha)<b id="kg">—</b></div>
+        <div>Sacas/ha (60 kg)<b id="sc">—</b></div>
+        <div>Perda (%)<b id="pc">—</b></div>
+      </div>
+      <button id="add" type="button" class="primary wide">+ Somar ao talhão</button>
+    </section>
+
+    <section>
+      <h2>4. Média do talhão</h2>
+      <p id="empty" class="hint">Nenhuma amostra. Fotografe pontos diferentes do talhão.</p>
+      <div id="field" hidden>
+        <ol id="samples"></ol>
+        <p id="totals"></p>
+        <div class="stats">
+          <div>Média kg/ha<b id="akg">—</b></div>
+          <div>Média sc/ha<b id="asc">—</b></div>
+          <div>Perda média<b id="apc">—</b></div>
+        </div>
+        <button id="copy" type="button" class="primary wide">📋 Copiar relatório</button>
+        <button id="share" type="button" class="wide" hidden>Compartilhar</button>
+        <button id="reset" type="button" class="wide danger">Zerar histórico</button>
+        <textarea id="report" rows="9" readonly></textarea>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/install.js"></script>
+</body>
+</html>
